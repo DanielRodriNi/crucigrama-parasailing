@@ -7,7 +7,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const cfg = () => state.puzzle.global.wind;
 
 function paused() {
-  return state.screen !== 'game' || state.ui.modalOpen > 0 || state.ui.falling > 0 || document.hidden;
+  return state.screen !== 'game' || state.ui.modalOpen > 0 || state.ui.falling > 0 || state.ui.busy > 0 || document.hidden;
 }
 
 function schedule(ms) {

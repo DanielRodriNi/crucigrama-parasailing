@@ -1,16 +1,16 @@
 {
-  "id": "parasailing-v2",
+  "id": "parasailing-v3",
   "title": "Crucigrama en las alturas",
   "size": {
-    "cols": 13,
+    "cols": 12,
     "rows": 16
   },
   "words": [
     {
       "id": "pokemon",
       "answer": "POKEMON",
-      "row": 0,
-      "col": 4,
+      "row": 4,
+      "col": 1,
       "dir": "V",
       "clue": "Hazte con todos los…",
       "extraHint": "Es un videojuego",
@@ -24,8 +24,8 @@
     {
       "id": "attack",
       "answer": "ATTACKONTITAN",
-      "row": 2,
-      "col": 8,
+      "row": 1,
+      "col": 7,
       "dir": "V",
       "clue": "Bertoldoto aparece en… (en inglés, sin espacios)",
       "extraHint": "Es un anime",
@@ -39,18 +39,27 @@
     },
     {
       "id": "rafaela",
-      "answer": "RAFAELA",
-      "row": 3,
-      "col": 0,
-      "dir": "H",
+      "answer": "RAFFAELLA",
+      "row": 7,
+      "col": 5,
+      "dir": "V",
       "clue": "Cantante y mascota",
-      "extraHint": "Roedor"
+      "extraHint": "Roedor",
+      "mechanic": {
+        "type": "rabbit",
+        "params": {
+          "eat": [
+            6,
+            7
+          ]
+        }
+      }
     },
     {
       "id": "alejandro",
       "answer": "ALEJANDRO",
-      "row": 3,
-      "col": 6,
+      "row": 1,
+      "col": 9,
       "dir": "V",
       "clue": "Nombre del macedonio que cortó el nudo gordiano",
       "extraHint": "También es el nombre de tu ahijado"
@@ -58,9 +67,9 @@
     {
       "id": "julio",
       "answer": "JULIOCESAR",
-      "row": 5,
-      "col": 0,
-      "dir": "H",
+      "row": 4,
+      "col": 11,
+      "dir": "V",
       "clue": "Cruzó el Rubicón y dio la suerte por echada",
       "extraHint": "Moneda carísima",
       "mechanic": {
@@ -73,27 +82,27 @@
     {
       "id": "letterboxd",
       "answer": "LETTERBOXD",
-      "row": 5,
-      "col": 2,
-      "dir": "V",
+      "row": 7,
+      "col": 0,
+      "dir": "H",
       "clue": "Red social",
       "extraHint": "Donde cada película vista acaba en un diario con estrellas"
     },
     {
       "id": "as",
       "answer": "AS",
-      "row": 7,
-      "col": 0,
-      "dir": "V",
+      "row": 3,
+      "col": 3,
+      "dir": "H",
       "clue": "Moneda romana de bronce",
       "extraHint": "Y la carta más alta de la baraja"
     },
     {
       "id": "sotavento",
       "answer": "SOTAVENTO",
-      "row": 8,
-      "col": 0,
-      "dir": "H",
+      "row": 0,
+      "col": 3,
+      "dir": "V",
       "clue": "Costado de la embarcación opuesto a donde sopla el viento",
       "extraHint": "No es barlovento",
       "mechanic": {
@@ -106,17 +115,17 @@
     {
       "id": "gitanada",
       "answer": "GITANADA",
-      "row": 8,
-      "col": 12,
-      "dir": "V",
+      "row": 15,
+      "col": 0,
+      "dir": "H",
       "clue": "Alternativa a la murcianada",
       "extraHint": "La RAE recoge el término, pero puede leerse como peyorativo"
     },
     {
       "id": "dominada",
       "answer": "DOMINADA",
-      "row": 11,
-      "col": 5,
+      "row": 1,
+      "col": 2,
       "dir": "H",
       "clue": "Ejercicio de espalda",
       "extraHint": "Alguno lo hace con un solo brazo"
@@ -124,8 +133,8 @@
     {
       "id": "celanova",
       "answer": "CELANOVA",
-      "row": 13,
-      "col": 5,
+      "row": 12,
+      "col": 4,
       "dir": "H",
       "clue": "Villa orensana de monasterio benedictino",
       "extraHint": "Donde se hizo la boda"
@@ -133,59 +142,59 @@
   ],
   "golden": [
     {
-      "row": 0,
-      "col": 4,
-      "letter": "P"
+      "row": 6,
+      "col": 9,
+      "letter": "N"
     },
     {
-      "row": 3,
-      "col": 1,
-      "letter": "A"
-    },
-    {
-      "row": 7,
-      "col": 6,
-      "letter": "A"
-    },
-    {
-      "row": 8,
-      "col": 3,
-      "letter": "A"
-    },
-    {
-      "row": 10,
-      "col": 2,
-      "letter": "R"
-    },
-    {
-      "row": 8,
-      "col": 0,
-      "letter": "S"
-    },
-    {
-      "row": 5,
-      "col": 3,
+      "row": 1,
+      "col": 5,
       "letter": "I"
     },
     {
       "row": 11,
-      "col": 8,
-      "letter": "I"
+      "col": 11,
+      "letter": "S"
     },
     {
-      "row": 13,
-      "col": 7,
+      "row": 11,
+      "col": 5,
+      "letter": "A"
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "letter": "P"
+    },
+    {
+      "row": 15,
+      "col": 0,
+      "letter": "G"
+    },
+    {
+      "row": 12,
+      "col": 6,
       "letter": "L"
     },
     {
-      "row": 9,
-      "col": 8,
-      "letter": "N"
+      "row": 10,
+      "col": 7,
+      "letter": "I"
     },
     {
-      "row": 8,
-      "col": 12,
-      "letter": "G"
+      "row": 3,
+      "col": 3,
+      "letter": "A"
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "letter": "A"
+    },
+    {
+      "row": 7,
+      "col": 5,
+      "letter": "R"
     }
   ],
   "anagram": {

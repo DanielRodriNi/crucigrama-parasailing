@@ -51,6 +51,17 @@ for (const w of p.words) {
   const has = p.golden.some(g => { const c = cells.get(`${g.row},${g.col}`); return c && (c.H === w.id || c.V === w.id); });
   if (!has) errors.push(`${w.id} no aporta ninguna dorada`);
 }
+// Casillas que se come el conejo: ni cruces ni doradas, y deben ser L
+for (const w of p.words.filter(x => x.mechanic?.type === 'rabbit')) {
+  const [dr, dc] = w.dir === 'H' ? [0, 1] : [1, 0];
+  for (const i of w.mechanic.params.eat) {
+    const k = `${w.row + dr * i},${w.col + dc * i}`;
+    const cell = cells.get(k);
+    if (cell.ch !== 'L') errors.push(`Conejo: ${k} no es una L`);
+    if (cell.H && cell.V) errors.push(`Conejo: ${k} es un cruce`);
+    if (p.golden.some(g => `${g.row},${g.col}` === k)) errors.push(`Conejo: ${k} es dorada`);
+  }
+}
 const crossings = [...cells.values()].filter(c => c.H && c.V).length;
 if (errors.length) { console.error('✗ ' + errors.join('\n✗ ')); process.exit(1); }
 console.log(`✓ Tablero OK: ${p.words.length} palabras, ${cells.size} casillas, ${crossings} cruces, doradas = ${p.anagram.answer}`);

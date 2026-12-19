@@ -137,7 +137,7 @@ async function main() {
   game.selectWord(w.id, null);
 
   if (new URLSearchParams(location.search).has('debug')) {
-    window.__parasailing = { state, gust, solve: game.debugSolve, solveAll: () => state.words.forEach(x => game.debugSolve(x.id)), showScreen };
+    window.__parasailing = { state, gust, select: game.selectWord, solve: game.debugSolve, solveAll: () => state.words.forEach(x => game.debugSolve(x.id)), showScreen };
   }
 }
 

@@ -56,34 +56,38 @@ async function run(browser, base, name, ctxOpts, { shots = true } = {}) {
       await page.locator(`.cell[data-key="${k}"]`).click();
     }));
 
+  // Claves de casilla leídas del estado: el test no depende del layout
+  const cellOf = (id, i) => page.evaluate(([id, i]) => window.__parasailing.state.wordById.get(id).cells[i], [id, i]);
+  const focus = (id, i = null) => page.evaluate(([id, i]) => window.__parasailing.select(id, i), [id, i]);
+  const letterAt = k => page.evaluate(k => window.__parasailing.state.cells.get(k).letter, k);
+  const P0 = await cellOf('pokemon', 0);
+  const P1 = await cellOf('pokemon', 1);
+
   // 1) Gravedad (POKEMON): la primera letra cae; atrapada se fija
-  await page.evaluate(() => { const s = window.__parasailing.state; s.active = { wordId: 'pokemon', index: 0 }; });
-  await page.locator('.cell[data-key="0,4"]').click();
+  await focus('pokemon', 0);
   await type('P');
   const faller = page.locator('.faller');
   ok(await faller.count() === 1, 'POKEMON: la letra cae (.faller)');
-  ok(await page.evaluate(`${S}.cells.get('0,4').letter`) === '', 'POKEMON: la casilla sigue vacía mientras cae');
+  ok(await letterAt(P0) === '', 'POKEMON: la casilla sigue vacía mientras cae');
   if (shots) await page.screenshot({ path: path.join(SHOTS, `${name}-2-caida.png`) });
   await faller.dispatchEvent('pointerdown');
   await page.waitForTimeout(400);
-  ok(await page.evaluate(`${S}.cells.get('0,4').letter`) === 'P', 'POKEMON: al atraparla se fija');
+  ok(await letterAt(P0) === 'P', 'POKEMON: al atraparla se fija');
   // Segunda letra: dejarla caer y reescribir
   await type('O');
   await page.waitForSelector('.faller', { state: 'detached', timeout: 4000 });
-  ok(await page.evaluate(`${S}.cells.get('1,4').fellOnce`) === true, 'POKEMON: sin atrapar → fellOnce');
+  ok(await page.evaluate(k => window.__parasailing.state.cells.get(k).fellOnce, P1) === true, 'POKEMON: sin atrapar → fellOnce');
   await type('O');
-  ok(await page.evaluate(`${S}.cells.get('1,4').letter`) === 'O', 'POKEMON: la segunda vez la letra se queda');
+  ok(await letterAt(P1) === 'O', 'POKEMON: la segunda vez la letra se queda');
 
   // 2) Teclado traicionero (SOTAVENTO): una vocal provoca un salto no consecutivo
-  await page.locator('.cell[data-key="8,1"]').click(); // O de SOTAVENTO (fila 8)
-  await page.evaluate(() => { const s = window.__parasailing.state; s.active = { wordId: 'sotavento', index: 1 }; window.__parasailing.state.cells.get('8,1').letter = ''; });
+  await focus('sotavento', 1);
   await type('O');
   const idx = await page.evaluate(`${S}.active.index`);
   ok(await page.evaluate(`${S}.active.wordId`) === 'sotavento' && idx !== 2, `SOTAVENTO: tras la vocal el cursor salta (índice ${idx}, no 2)`);
 
   // 3) Pista inestable (ATTACKONTITAN)
-  await page.evaluate(() => { window.__parasailing.state.active.wordId = null; });
-  await page.locator('.cell[data-key="2,8"]').click();
+  await focus('attack');
   const blur = await page.locator('#clue-body .clue-text').evaluate(e => getComputedStyle(e).filter);
   ok(blur.includes('blur'), `ATTACKONTITAN: pista desenfocada (${blur})`);
   if (isTouch) {
@@ -106,7 +110,7 @@ async function run(browser, base, name, ctxOpts, { shots = true } = {}) {
 
   // 4) Acertijo (JULIOCESAR): pista bajo llave, modal al entrar
   await page.mouse.move(0, 0);
-  await page.locator('.cell[data-key="5,1"]').click();
+  await focus('julio');
   await page.waitForSelector('dialog[open].riddle-modal');
   ok(true, 'JULIOCESAR: el acertijo se abre al entrar en la palabra');
   if (shots) await page.screenshot({ path: path.join(SHOTS, `${name}-4-acertijo.png`) });
@@ -118,21 +122,23 @@ async function run(browser, base, name, ctxOpts, { shots = true } = {}) {
   ok((await page.locator('#clue-body .clue-text').textContent()).includes('Rubicón'), 'JULIOCESAR: pista desbloqueada');
 
   // 5) Viento: solo se mueven casillas no validadas
-  await page.evaluate(() => window.__parasailing.solve('rafaela'));
+  await page.evaluate(() => window.__parasailing.solve('dominada'));
   await page.waitForTimeout(1200);
+  const freeKey = await cellOf('celanova', 0);
+  const lockedKey = await cellOf('dominada', 0);
   await page.evaluate(() => window.__parasailing.gust(true));
   await page.waitForTimeout(160);
-  const moved = await page.evaluate(() => {
+  const moved = await page.evaluate(([a, b]) => {
     const s = window.__parasailing.state;
     const t = k => getComputedStyle(s.cells.get(k).el).transform;
-    return { free: t('13,5'), locked: t('3,0') };
-  });
+    return { free: t(a), locked: t(b) };
+  }, [freeKey, lockedKey]);
   ok(moved.free !== 'none' && moved.locked === 'none', `Viento: libre=${moved.free.slice(0, 22)}… fijada=${moved.locked}`);
   if (shots) await page.screenshot({ path: path.join(SHOTS, `${name}-5-viento.png`) });
 
   // 6) Pista extra con confirmación troll
   await page.waitForTimeout(900);
-  await page.locator('.cell[data-key="13,5"]').click(); // CELANOVA (primera casilla)
+  await focus('celanova', 0);
   await page.click('#btn-hint');
   await page.waitForSelector('dialog[open].hint-modal');
   await page.click('dialog[open] .btn-primary');
@@ -143,6 +149,24 @@ async function run(browser, base, name, ctxOpts, { shots = true } = {}) {
   await page.waitForTimeout(300);
   ok(await page.evaluate(`${S}.wordById.get('celanova').validated`), 'CELANOVA tecleada y validada');
   ok(await page.evaluate(`${S}.goldenEarned.length`) >= 2, 'Letras doradas ganadas pasan a la bandeja');
+
+  // 7b) Conejo (RAFFAELLA): al completarla se come las dos L y no se valida hasta reescribirlas
+  const L6 = await cellOf('rafaela', 6);
+  const L7 = await cellOf('rafaela', 7);
+  await focus('rafaela', 0);
+  const lockedR = await page.evaluate(() => { const s = window.__parasailing.state; return s.wordById.get('rafaela').cells.map(k => s.cells.get(k).locked); });
+  for (const [i, L] of [...'RAFFAELLA'].entries()) if (!lockedR[i]) await type(L);
+  await page.waitForSelector('.rabbit', { timeout: 4000 });
+  ok(true, 'RAFFAELLA: aparece el conejo');
+  await page.waitForSelector('.cell.carrot');
+  if (shots) await page.screenshot({ path: path.join(SHOTS, `${name}-6b-conejo.png`) });
+  await page.waitForSelector('.rabbit', { state: 'detached', timeout: 8000 });
+  ok(await letterAt(L6) === '' && await letterAt(L7) === '', 'RAFFAELLA: el conejo se comió las dos L');
+  ok(!(await page.evaluate(`${S}.wordById.get('rafaela').validated`)), 'RAFFAELLA: aún no validada');
+  await type('L');
+  await type('L');
+  await page.waitForTimeout(300);
+  ok(await page.evaluate(`${S}.wordById.get('rafaela').validated`), 'RAFFAELLA: validada al reescribir las L');
 
   // 8) Resolver todo → anagrama → final
   await page.evaluate(() => window.__parasailing.solveAll());

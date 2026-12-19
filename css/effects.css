@@ -81,6 +81,16 @@
   100% { transform: none; }
 }
 
+/* ---------- Conejo hambriento ---------- */
+.rabbit {
+  position: absolute; left: 0; top: 0;
+  font-size: 56px; line-height: 64px; width: 64px; height: 64px; text-align: center;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .45));
+  pointer-events: none; z-index: 60;
+}
+.cell.carrot { background: #FFE2C7; animation: pop .4s cubic-bezier(.3, 1.6, .5, 1); }
+.cell.carrot .ch { font-size: calc(var(--cell) * .62); }
+
 /* ---------- Capa de efectos ---------- */
 #fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
 .faller {

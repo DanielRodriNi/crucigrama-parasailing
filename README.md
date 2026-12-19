@@ -14,6 +14,7 @@ Un crucigrama interactivo, mobile-first, con mecánicas de troleo. Tiene 11 pala
 | POKEMON | La primera letra de cada casilla **se cae**: atrápala con un toque o escríbela otra vez. |
 | ATTACKONTITAN | **Pista inestable**: desenfocada salvo con el ratón encima o manteniendo pulsado «🪂». Tras 20 s acumulados queda fija. |
 | JULIOCESAR | **Pista bajo llave**: hay que resolver un acertijo. |
+| RAFFAELLA | **Conejo hambriento**: la primera vez que se completa bien, aparece un conejo que convierte las dos L en zanahorias, se las come y se va. Hay que reescribirlas. |
 | SOTAVENTO | **Teclado traicionero**: tras escribir una vocal, el cursor salta a otra casilla vacía (6 veces como máximo). |
 | Todo el tablero | **Ráfagas de viento** cada 8–20 s que mueven las casillas no resueltas. |
 

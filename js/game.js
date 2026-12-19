@@ -83,7 +83,7 @@ export function tapCell(key) {
 }
 
 export function typeLetter(L) {
-  if (state.screen !== 'game' || state.ui.modalOpen) return;
+  if (state.screen !== 'game' || state.ui.modalOpen || state.ui.busy) return;
   const w = activeWord();
   if (!w) return;
   if (w.validated) { cycleWord(1); return; }
@@ -118,7 +118,7 @@ export function placeLetter(cell, L) {
 }
 
 export function backspace() {
-  if (state.screen !== 'game' || state.ui.modalOpen) return;
+  if (state.screen !== 'game' || state.ui.modalOpen || state.ui.busy) return;
   const w = activeWord();
   if (!w) return;
   const c = cellAt(w.cells[state.active.index]);
@@ -174,8 +174,11 @@ function checkWordsAt(cell, typedWord) {
     const w = state.wordById.get(id);
     if (w.validated) continue;
     if (!w.cells.every(k => cellAt(k).letter)) continue;
-    if (w.cells.every(k => cellAt(k).letter === cellAt(k).answer)) validateWord(w, acc);
-    else if (w === typedWord) acc.wrong = w;
+    if (w.cells.every(k => cellAt(k).letter === cellAt(k).answer)) {
+      const vctx = { word: w, cancel: false };
+      runHook(w, 'beforeValidate', vctx);
+      if (!vctx.cancel) validateWord(w, acc);
+    } else if (w === typedWord) acc.wrong = w;
   }
   return acc;
 }

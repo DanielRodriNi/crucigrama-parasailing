@@ -68,6 +68,8 @@ export const sfx = {
   catch: () => { tone(700, 0.08, { type: 'square', vol: 0.05 }); tone(1050, 0.14, { type: 'square', vol: 0.05, at: 0.07 }); },
   whoosh: () => noise(0.9),
   hint: () => [880, 660].forEach((f, i) => tone(f, 0.15, { type: 'sine', at: i * 0.1, vol: 0.08 })),
+  munch: () => [0, 0.11, 0.22].forEach(at => tone(140 + Math.random() * 60, 0.07, { type: 'square', vol: 0.06, at, slide: 70 })),
+  hop: () => tone(420, 0.12, { type: 'sine', vol: 0.06, slide: 720 }),
   gold: () => tone(1320, 0.25, { type: 'sine', vol: 0.07, slide: 1760 }),
   win: () => [392, 523, 659, 784, 659, 784, 1047].forEach((f, i) => tone(f, 0.3, { type: 'triangle', at: i * 0.12, vol: 0.1 })),
 };

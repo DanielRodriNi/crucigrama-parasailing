@@ -45,7 +45,8 @@ export function renderBoard() {
     el.classList.toggle('active', c.key === activeKey);
     el.classList.toggle('locked', c.locked);
     el.classList.toggle('filled', !!c.letter);
-    if (c.chEl.textContent !== c.letter) c.chEl.textContent = c.letter;
+    const text = c.carrot ? '🥕' : c.letter;
+    if (c.chEl.textContent !== text) c.chEl.textContent = text;
   }
 }
 

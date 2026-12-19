@@ -12,7 +12,7 @@ export const state = {
   zoom: 'width',         // width | fit
   stats: { startedAt: 0, finishedAt: 0, hintsUsed: 0, drops: 0, catches: 0, jumps: 0, riddleFails: 0, anagramTries: 0 },
   flags: { introSeen: false, anagramSolved: false },
-  ui: { modalOpen: 0, falling: 0 },
+  ui: { modalOpen: 0, falling: 0, busy: 0 },
 };
 
 export const key = (r, c) => `${r},${c}`;
@@ -25,7 +25,7 @@ export function initState(puzzle) {
       answer: normalizeWord(w.answer),
       cells: [],
       validated: false, riddleSolved: false, extraHintUsed: false,
-      jumpsUsed: 0, stabilized: false, holdMs: 0,
+      jumpsUsed: 0, stabilized: false, holdMs: 0, rabbitDone: false,
     };
     const [dr, dc] = w.dir === 'H' ? [0, 1] : [1, 0];
     for (let i = 0; i < word.answer.length; i++) {
