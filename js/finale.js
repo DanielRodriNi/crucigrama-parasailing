@@ -23,6 +23,14 @@ export function renderFinale() {
     v.setAttribute('playsinline', '');
     v.preload = 'metadata';
     if (f.poster) v.poster = f.poster;
+    if (f.autoplay) {
+      // iOS solo permite autoplay si el vídeo está silenciado; los controles permiten activar el sonido
+      v.muted = true;
+      v.setAttribute('muted', '');
+      v.autoplay = true;
+      v.loop = true;
+      v.play?.().catch(() => { /* el usuario puede darle al play */ });
+    }
     media.append(v);
   } else {
     const ph = document.createElement('div');

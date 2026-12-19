@@ -12,7 +12,13 @@
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .finale-subtitle { color: var(--sky); margin: 0 0 18px; }
-.finale-media video, .video-placeholder {
+.finale-media video {
+  display: block; margin: 0 auto;
+  max-width: 100%; max-height: 68vh; width: auto; height: auto;
+  border-radius: 18px; background: rgba(0, 0, 0, .35);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .45), 0 0 0 3px rgba(255, 200, 87, .5);
+}
+.video-placeholder {
   width: 100%; aspect-ratio: 16 / 9; border-radius: 16px;
   background: rgba(0, 0, 0, .35);
 }
@@ -27,3 +33,19 @@
 .finale-stats dt { color: var(--muted); }
 .finale-stats dd { margin: 0; font-weight: 700; text-align: right; }
 @media (prefers-reduced-motion: reduce) { .parachute { animation: none; } }
+.ticket {
+  position: relative; text-align: center;
+  background: linear-gradient(145deg, #FFF4D1, #FFD86B);
+  color: var(--abyss); border-radius: 16px; padding: 18px 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+.ticket::before, .ticket::after {
+  content: ""; position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px;
+  border-radius: 50%; background: #16365F;
+}
+.ticket::before { left: -11px; }
+.ticket::after { right: -11px; }
+.ticket p { margin: 0; }
+.ticket-label { font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #8a5a00; }
+.ticket-title { font-size: 1.45rem; font-weight: 900; margin: 4px 0 8px !important; }
+.ticket-date { font-size: 1rem; border-top: 2px dashed rgba(11, 37, 69, .25); padding-top: 10px; }
