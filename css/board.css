@@ -1,0 +1,66 @@
+.board-wrap {
+  position: relative;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px;
+  scrollbar-width: thin;
+}
+.board {
+  --cell: 34px;
+  --gap: 3px;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  grid-template-rows: repeat(var(--rows), var(--cell));
+  gap: var(--gap);
+  width: max-content;
+  margin: 0 auto;
+}
+
+.cell {
+  position: relative;
+  display: grid; place-items: center;
+  background: var(--foam);
+  color: var(--abyss);
+  border-radius: calc(var(--cell) * .18);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .25), inset 0 -2px 0 rgba(11, 37, 69, .08);
+  cursor: pointer;
+  user-select: none; -webkit-user-select: none;
+  transition: background-color .15s, box-shadow .15s;
+}
+.cell .ch { font-weight: 800; font-size: calc(var(--cell) * .56); line-height: 1; }
+.cell .num {
+  position: absolute; top: 1px; left: 3px;
+  font-size: max(8px, calc(var(--cell) * .26)); font-weight: 700; color: #4b6584;
+}
+
+/* Casillas doradas: las letras de la palabra final */
+.cell.golden {
+  background: linear-gradient(145deg, #FFF4D1, #FFE29A);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .25), inset 0 0 0 2px var(--gold);
+}
+
+.cell.in-word { background: #FFE7B0; }
+.cell.golden.in-word { background: linear-gradient(145deg, #FFE7B0, #FFD36B); }
+.cell.active {
+  background: var(--sail); color: #fff;
+  box-shadow: 0 0 0 3px #fff, 0 4px 14px rgba(255, 122, 61, .6);
+  z-index: 2;
+}
+.cell.active .num { color: rgba(255, 255, 255, .85); }
+
+.cell.locked { background: #C8F1EC; color: #0E5E57; }
+.cell.locked.in-word { background: #A9E8E0; }
+.cell.locked.active { background: var(--ok); color: #fff; }
+.cell.golden.locked {
+  background: linear-gradient(145deg, #FFD86B, var(--gold));
+  color: var(--abyss);
+  box-shadow: 0 0 12px rgba(244, 185, 66, .8), inset 0 0 0 2px #fff6;
+}
+
+.board-wrap.zoom-fit .cell .num { display: none; }
+
+@media (hover: hover) {
+  .cell:hover:not(.active) { filter: brightness(.95); }
+}

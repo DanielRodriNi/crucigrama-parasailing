@@ -1,0 +1,22 @@
+.kb {
+  display: none;
+  padding: 6px 4px calc(6px + var(--safe-b));
+  background: rgba(6, 20, 40, .92);
+  user-select: none; -webkit-user-select: none;
+}
+@media (pointer: coarse) {
+  .kb { display: flex; flex-direction: column; gap: 6px; }
+}
+.kb-row { display: flex; justify-content: center; gap: 5px; }
+.key {
+  flex: 1 1 0; max-width: 44px; height: 46px;
+  border: 0; border-radius: 8px;
+  background: #2A4A75; color: var(--foam);
+  font-size: 1.15rem; font-weight: 600;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .35);
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+.key-wide { flex: 1.5 1 0; max-width: 66px; background: #3A5D8C; font-size: 1.2rem; }
+.key.pressed { background: var(--sail); transform: translateY(1px); box-shadow: none; }
+@media (max-height: 640px) and (pointer: coarse) { .key { height: 40px; } }

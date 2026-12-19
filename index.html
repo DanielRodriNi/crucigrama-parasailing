@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B2545">
+  <title>Crucigrama en las alturas</title>
+  <meta name="description" content="Un crucigrama con viento, gravedad y algún que otro troleo.">
+  <meta property="og:title" content="Crucigrama en las alturas 🪂">
+  <meta property="og:description" content="Un crucigrama con viento, gravedad y algún que otro troleo.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/board.css">
+  <link rel="stylesheet" href="css/keyboard.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/anagram.css">
+  <link rel="stylesheet" href="css/finale.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+    <svg class="waves" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 V120 H0 Z" />
+    </svg>
+  </div>
+
+  <main id="app">
+    <section id="screen-game" class="screen" hidden>
+      <header class="topbar">
+        <h1 class="brand"><span aria-hidden="true">🪂</span> En las alturas</h1>
+        <div class="progress" id="progress" title="Palabras resueltas">0/11</div>
+        <div class="actions">
+          <button type="button" class="icon-btn" id="btn-zoom" aria-label="Cambiar zoom del tablero" title="Zoom">🔍</button>
+          <button type="button" class="icon-btn" id="btn-sound" aria-label="Activar o silenciar sonido" title="Sonido">🔊</button>
+          <button type="button" class="icon-btn" id="btn-reset" aria-label="Reiniciar partida" title="Reiniciar">↺</button>
+        </div>
+      </header>
+      <div class="tray" id="tray" role="button" aria-label="Letras doradas conseguidas"></div>
+      <div class="layout">
+        <div class="board-wrap" id="board-wrap">
+          <div class="board" id="board" aria-hidden="true"></div>
+        </div>
+        <aside class="clue-list" id="clue-list" aria-label="Lista de pistas"></aside>
+      </div>
+      <div class="cluebar" id="cluebar">
+        <button type="button" class="icon-btn" id="btn-prev" aria-label="Pista anterior">‹</button>
+        <div class="clue-main">
+          <div class="clue-label" id="clue-label"></div>
+          <div class="clue-body" id="clue-body"></div>
+        </div>
+        <button type="button" class="icon-btn hint-btn" id="btn-hint" aria-label="Pedir pista extra" title="Pedir pista extra">💡</button>
+        <button type="button" class="icon-btn" id="btn-next" aria-label="Pista siguiente">›</button>
+      </div>
+      <div class="kb" id="kb" aria-label="Teclado"></div>
+    </section>
+
+    <section id="screen-anagram" class="screen" hidden>
+      <div class="anagram">
+        <button type="button" class="link-btn" id="btn-anagram-back">‹ Volver al tablero</button>
+        <h2>La última palabra</h2>
+        <p class="muted">Ordena las letras doradas. Toca una ficha para colocarla o arrástrala a su hueco.</p>
+        <div class="anagram-slots" id="anagram-slots"></div>
+        <p class="anagram-msg" id="anagram-msg" aria-live="polite"></p>
+        <div class="anagram-pool" id="anagram-pool"></div>
+      </div>
+    </section>
+
+    <section id="screen-finale" class="screen" hidden>
+      <div class="finale">
+        <div class="parachute" aria-hidden="true">🪂</div>
+        <h2 id="finale-title"></h2>
+        <p class="finale-subtitle" id="finale-subtitle"></p>
+        <div class="finale-media" id="finale-media"></div>
+        <div class="finale-info" id="finale-info"></div>
+        <h3>Tu vuelo</h3>
+        <dl class="finale-stats" id="finale-stats"></dl>
+        <button type="button" class="btn" id="btn-back-board">Ver el crucigrama resuelto</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="wind-layer" aria-hidden="true"></div>
+  <div id="fx-layer" aria-hidden="true"></div>
+  <dialog id="modal"></dialog>
+  <div id="sr-live" class="sr-only" aria-live="polite"></div>
+  <noscript><p style="padding:2rem;color:#fff">Este crucigrama necesita JavaScript.</p></noscript>
+</body>
+</html>

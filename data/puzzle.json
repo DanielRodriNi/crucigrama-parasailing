@@ -1,0 +1,102 @@
+{
+  "id": "parasailing-v2",
+  "title": "Crucigrama en las alturas",
+  "size": { "cols": 13, "rows": 16 },
+  "words": [
+    {
+      "id": "pokemon", "answer": "POKEMON", "row": 0, "col": 4, "dir": "V",
+      "clue": "Hazte con todos los…",
+      "extraHint": "Es un videojuego",
+      "mechanic": { "type": "gravity", "params": { "g": 1500 } }
+    },
+    {
+      "id": "attack", "answer": "ATTACKONTITAN", "row": 2, "col": 8, "dir": "V",
+      "clue": "Bertoldoto aparece en… (en inglés, sin espacios)",
+      "extraHint": "Es un anime",
+      "mechanic": { "type": "unstableClue", "params": { "blurPx": 7, "mercyAfterMs": 20000 } }
+    },
+    {
+      "id": "rafaela", "answer": "RAFAELA", "row": 3, "col": 0, "dir": "H",
+      "clue": "Cantante y mascota",
+      "extraHint": "Roedor"
+    },
+    {
+      "id": "alejandro", "answer": "ALEJANDRO", "row": 3, "col": 6, "dir": "V",
+      "clue": "Nombre del macedonio que cortó el nudo gordiano",
+      "extraHint": "También es el nombre de tu ahijado"
+    },
+    {
+      "id": "julio", "answer": "JULIOCESAR", "row": 5, "col": 0, "dir": "H",
+      "clue": "Cruzó el Rubicón y dio la suerte por echada",
+      "extraHint": "Moneda carísima",
+      "mechanic": { "type": "riddle", "params": { "riddleId": "caida" } }
+    },
+    {
+      "id": "letterboxd", "answer": "LETTERBOXD", "row": 5, "col": 2, "dir": "V",
+      "clue": "Red social",
+      "extraHint": "Donde cada película vista acaba en un diario con estrellas"
+    },
+    {
+      "id": "as", "answer": "AS", "row": 7, "col": 0, "dir": "V",
+      "clue": "Moneda romana de bronce",
+      "extraHint": "Y la carta más alta de la baraja"
+    },
+    {
+      "id": "sotavento", "answer": "SOTAVENTO", "row": 8, "col": 0, "dir": "H",
+      "clue": "Costado de la embarcación opuesto a donde sopla el viento",
+      "extraHint": "No es barlovento",
+      "mechanic": { "type": "treacherous", "params": { "maxJumps": 6 } }
+    },
+    {
+      "id": "gitanada", "answer": "GITANADA", "row": 8, "col": 12, "dir": "V",
+      "clue": "Alternativa a la murcianada",
+      "extraHint": "La RAE recoge el término, pero puede leerse como peyorativo"
+    },
+    {
+      "id": "dominada", "answer": "DOMINADA", "row": 11, "col": 5, "dir": "H",
+      "clue": "Ejercicio de espalda",
+      "extraHint": "Alguno lo hace con un solo brazo"
+    },
+    {
+      "id": "celanova", "answer": "CELANOVA", "row": 13, "col": 5, "dir": "H",
+      "clue": "Villa orensana de monasterio benedictino",
+      "extraHint": "Donde se hizo la boda"
+    }
+  ],
+  "golden": [
+    { "row": 0, "col": 4, "letter": "P" },
+    { "row": 3, "col": 1, "letter": "A" },
+    { "row": 7, "col": 6, "letter": "A" },
+    { "row": 8, "col": 3, "letter": "A" },
+    { "row": 10, "col": 2, "letter": "R" },
+    { "row": 8, "col": 0, "letter": "S" },
+    { "row": 5, "col": 3, "letter": "I" },
+    { "row": 11, "col": 8, "letter": "I" },
+    { "row": 13, "col": 7, "letter": "L" },
+    { "row": 9, "col": 8, "letter": "N" },
+    { "row": 8, "col": 12, "letter": "G" }
+  ],
+  "anagram": { "answer": "PARASAILING" },
+  "riddles": {
+    "caida": {
+      "q": "Vas colgado del paracaídas a 50 metros sobre el mar. Sueltas a la vez un AS de bronce y una pluma… y, por arte de magia, de repente no hay aire. ¿Cuál llega antes al agua?",
+      "options": ["El as, que pesa más", "La pluma, que es más elegante", "Llegan a la vez", "Ninguna: se las lleva el viento"],
+      "correct": 2,
+      "fail": "Galileo acaba de revolverse en su tumba. Respira 3 segundos y vuelve a intentarlo."
+    }
+  },
+  "intro": {
+    "title": "🪂 Bienvenido a bordo",
+    "html": "<p>Un crucigrama a 50 metros sobre el mar. Arriba sopla el viento, algunas letras pesan más de la cuenta y no todas las pistas se dejan leer a la primera.</p><p>Las <b class=\"gold-text\">casillas doradas</b> guardan un secreto. Recógelas todas.</p><p class=\"muted\">¿Atascado? Cada pista tiene un 💡 extra… si te atreves a pedirlo.</p>"
+  },
+  "global": {
+    "wind": { "minDelayMs": 8000, "maxDelayMs": 20000, "durationMs": 750, "maxPx": 7, "maxDeg": 5 }
+  },
+  "finale": {
+    "title": "¡PARASAILING!",
+    "subtitle": "Prepárate para volar",
+    "videoSrc": "",
+    "poster": "",
+    "html": "<p>Aquí irá la sorpresa final: vídeo e información.</p>"
+  }
+}

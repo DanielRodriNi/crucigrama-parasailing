@@ -1,0 +1,29 @@
+#screen-finale:not([hidden]) { display: block; overflow: auto; }
+.finale {
+  max-width: 720px; margin: 0 auto;
+  padding: 24px 16px calc(32px + var(--safe-b));
+  text-align: center;
+}
+.parachute { font-size: 64px; animation: float 3.5s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
+.finale h2 {
+  font-size: clamp(2rem, 9vw, 3.4rem); margin: 6px 0 4px; letter-spacing: .06em;
+  background: linear-gradient(90deg, var(--sun), var(--sail));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.finale-subtitle { color: var(--sky); margin: 0 0 18px; }
+.finale-media video, .video-placeholder {
+  width: 100%; aspect-ratio: 16 / 9; border-radius: 16px;
+  background: rgba(0, 0, 0, .35);
+}
+.video-placeholder { display: grid; place-items: center; color: var(--muted); border: 2px dashed rgba(141, 169, 196, .35); font-size: 1.1rem; }
+.finale-info { text-align: left; line-height: 1.55; margin: 18px 0; }
+.finale h3 { margin: 24px 0 8px; color: var(--sky); font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; }
+.finale-stats {
+  display: grid; grid-template-columns: 1fr auto; gap: 6px 16px;
+  text-align: left; margin: 0 auto 22px; max-width: 420px;
+  background: rgba(255, 255, 255, .05); padding: 14px 16px; border-radius: 14px;
+}
+.finale-stats dt { color: var(--muted); }
+.finale-stats dd { margin: 0; font-weight: 700; text-align: right; }
+@media (prefers-reduced-motion: reduce) { .parachute { animation: none; } }
